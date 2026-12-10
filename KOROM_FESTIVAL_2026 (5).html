@@ -3122,6 +3122,46 @@ footer {
   .test-chip {font-size:9px}
 
 }
+
+/* FINAL CROSS-DEVICE LAYOUT HARDENING */
+:root { scroll-padding-top: calc(76px + env(safe-area-inset-top,0px)); }
+body { min-width:0; }
+.container { width:min(88%,1400px); }
+button, a, input, select, textarea { max-width:100%; }
+.modal-overlay { padding: max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px)); }
+.modal { width:min(100%,760px); max-width:100%; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.modal.admin-drawer { width:min(100%,560px); max-width:100%; }
+.ticket-option, .cart-item, .payment-method, .order-ref-box, .pass-main, .pass-foot { min-width:0; }
+.ticket-option > *, .cart-item > *, .order-ref-box > *, .pass-main > * { min-width:0; }
+.order-ref-box strong, .ticket-serial, .order-lines, .checkout-summary, .info-body { overflow-wrap:anywhere; }
+input:not([type=radio]):not([type=checkbox]), select, textarea { width:100%; min-width:0; }
+@media(max-width:760px) {
+  .container { width:90%; }
+  .navbar { padding-top:env(safe-area-inset-top,0px); }
+  .nav-inner { width:90%; }
+  .hero { min-height:min(790px,100svh); }
+  .hero-content { max-width:100%; }
+  .section-heading { letter-spacing:-1.5px; }
+  .modal-overlay { align-items:flex-start; }
+  .modal { margin:auto 0; max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px); }
+  .modal.admin-drawer { height:100dvh; max-height:100dvh; margin:0; }
+  .btn-stack .btn, .btn-stack button { width:100%; }
+  .payment-options { width:100%; }
+  .checkout-form-container, .checkout-form, .form-grid { min-width:0; }
+}
+@media(max-width:480px) {
+  .container { width:92%; }
+  .modal-overlay { padding-left:8px; padding-right:8px; }
+  .modal { padding:20px 14px; border-radius:12px; }
+  .modal.admin-drawer { padding:20px 12px; }
+  .order-ref-box { gap:8px; flex-wrap:wrap; }
+  .pass-actions { display:flex; flex-direction:column; gap:10px; }
+  .pass-actions > * { width:100%; }
+  .footer-links { gap:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+}
 </style>
 </head>
 
@@ -3933,7 +3973,7 @@ const CONFIG = {
   API_URL:'',
 
   /* Pochi la Biashara number customers pay to, and the name they should see */
-  POCHI_NUMBER:'',
+  POCHI_NUMBER:'0183539554',
   POCHI_NAME:'',
 
   /* Customer support email shown on the site */
@@ -7099,43 +7139,3 @@ window.addEventListener('hashchange',handleHash);
 
 </body>
 </html>
-
-/* FINAL CROSS-DEVICE LAYOUT HARDENING */
-:root { scroll-padding-top: calc(76px + env(safe-area-inset-top,0px)); }
-body { min-width:0; }
-.container { width:min(88%,1400px); }
-button, a, input, select, textarea { max-width:100%; }
-.modal-overlay { padding: max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px)); }
-.modal { width:min(100%,760px); max-width:100%; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-.modal.admin-drawer { width:min(100%,560px); max-width:100%; }
-.ticket-option, .cart-item, .payment-method, .order-ref-box, .pass-main, .pass-foot { min-width:0; }
-.ticket-option > *, .cart-item > *, .order-ref-box > *, .pass-main > * { min-width:0; }
-.order-ref-box strong, .ticket-serial, .order-lines, .checkout-summary, .info-body { overflow-wrap:anywhere; }
-input, select, textarea { width:100%; min-width:0; }
-@media(max-width:760px) {
-  .container { width:90%; }
-  .navbar { padding-top:env(safe-area-inset-top,0px); }
-  .nav-inner { width:90%; }
-  .hero { min-height:min(790px,100svh); }
-  .hero-content { max-width:100%; }
-  .section-heading { letter-spacing:-1.5px; }
-  .modal-overlay { align-items:flex-start; }
-  .modal { margin:auto 0; max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px); }
-  .modal.admin-drawer { height:100dvh; max-height:100dvh; margin:0; }
-  .btn-stack .btn, .btn-stack button { width:100%; }
-  .payment-options { width:100%; }
-  .checkout-form-container, .checkout-form, .form-grid { min-width:0; }
-}
-@media(max-width:480px) {
-  .container { width:92%; }
-  .modal-overlay { padding-left:8px; padding-right:8px; }
-  .modal { padding:20px 14px; border-radius:12px; }
-  .modal.admin-drawer { padding:20px 12px; }
-  .order-ref-box { gap:8px; flex-wrap:wrap; }
-  .pass-actions { display:flex; flex-direction:column; gap:10px; }
-  .pass-actions > * { width:100%; }
-  .footer-links { gap:22px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-}
